@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH Collections | Hotel Directory Demo</title>
+<style>
+:root{--ink:#202820;--muted:#737b72;--line:#e8e9e3;--paper:#f7f7f2;--green:#344b3b;--accent:#b99a69}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:#fff;padding:22px max(5vw,22px);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-family:Georgia,serif;font-size:24px;letter-spacing:1.5px}.brand small{display:block;font:10px sans-serif;letter-spacing:3px;margin-top:5px;opacity:.7}
+button,select,input{font:inherit}button{cursor:pointer;border:0}
+.lang{background:transparent;color:white;border:1px solid #ffffff66;padding:9px 13px;border-radius:3px}
+.hero{padding:65px max(5vw,22px) 42px;background:#e9ebe3}
+.eyebrow{color:#8a704b;font-size:11px;letter-spacing:3px;text-transform:uppercase}
+h1{font:clamp(36px,5vw,58px) Georgia,serif;font-weight:400;margin:13px 0}
+.hero p{color:#626b60;max-width:610px;line-height:1.7;margin:0}
+.toolbar{padding:25px max(5vw,22px);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.search{flex:1;min-width:220px;padding:13px 15px;border:1px solid var(--line);background:white;border-radius:3px}
+select{padding:13px;border:1px solid var(--line);background:white;border-radius:3px;color:var(--ink)}
+.primary{padding:13px 18px;background:var(--green);color:white;border-radius:3px}
+.status{margin:0 max(5vw,22px) 16px;color:var(--muted);font-size:12px;min-height:18px}
+.grid{padding:0 max(5vw,22px) 70px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:white;border:1px solid var(--line);cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #24332412}
+.cover{height:220px;background:#d8ddd4;position:relative;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .placeholder{height:100%;display:grid;place-items:center;color:#718071;font:16px Georgia,serif;letter-spacing:2px;background:linear-gradient(135deg,#dfe4db,#cbd4c8)}
+.cardbody{padding:19px 20px 21px}
+.location{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9a805a}
+.card h2{font:24px Georgia,serif;font-weight:400;margin:9px 0}
+.desc{font-size:13px;color:var(--muted);line-height:1.65;min-height:43px}
+.meta{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:13px;margin-top:15px;font-size:11px;color:#687166}
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted)}
+footer{padding:25px max(5vw,22px);background:#26382c;color:#cbd3c8;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.overlay{display:none;position:fixed;inset:0;background:#101810a8;z-index:5;padding:24px;overflow:auto}
+.modal{max-width:850px;margin:30px auto;background:#fff;position:relative}
+.close{position:absolute;right:14px;top:14px;background:#fff;padding:9px 13px;border-radius:50%;z-index:2}
+.modalimg{height:310px;background:#dfe4db}.modalimg img{width:100%;height:100%;object-fit:cover}
+.modalcontent{padding:28px}.modalcontent h2{font:36px Georgia,serif;font-weight:400;margin:8px 0}
+.modalcontent p{line-height:1.7;color:#657064;font-size:14px}
+.detailcols{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:25px}
+.detailcols h3{font:19px Georgia,serif;font-weight:400;border-bottom:1px solid var(--line);padding-bottom:10px}
+.item{padding:10px 0;border-bottom:1px solid #f0f0eb;font-size:13px}.item small{display:block;color:var(--muted);margin-top:4px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.cover{height:210px}.hero{padding-top:45px}.detailcols{grid-template-columns:1fr}.modalimg{height:220px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">MH COLLECTIONS<small>STAYS · EXPERIENCES · DISCOVERY</small></div>
+  <button class="lang" id="langBtn">ENGLISH</button>
+</header>
+<section class="hero">
+  <div class="eyebrow" id="eyebrow">A CURATED HOTEL COLLECTION</div>
+  <h1 id="heroTitle">Discover distinctive stays.</h1>
+  <p id="heroText">Explore hotels in the MH Collections portfolio. Browse each property, discover room types and facilities, and find the details that make every stay different.</p>
+</section>
+<section class="toolbar">
+  <input class="search" id="search" placeholder="搜索酒店名称、城市或品牌…">
+  <select id="city"><option value="">全部城市</option></select>
+  <button class="primary" id="reload">重新加载</button>
+</section>
+<div class="status" id="status">正在加载酒店资料…</div>
+<main class="grid" id="grid"></main>
+<footer><span>MH COLLECTIONS · PARTNER HOTEL DIRECTORY</span><span>酒店资料展示 · 不提供实时价格或预订</span></footer>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="close">✕</button>
+    <div class="modalimg" id="modalImg"></div>
+    <div class="modalcontent" id="modalContent"></div>
+  </div>
+</div>
+<script>
+const API = "https://mhcollection.2051074997.workers.dev/api/partner/v1/hotels";
+// 如正式域名恢复访问，可改为：
+// const API = "https://mhcollection.online/api/partner/v1/hotels";
+
+const demoHotels = [
+ {id:"demo-001",name:{zh:"山间隐居酒店",en:"The Highland Retreat"},brand:{zh:"MH精选",en:"MH Collection"},city:{zh:"清迈",en:"Chiang Mai"},address:{zh:"泰国清迈",en:"Chiang Mai, Thailand"},description:{zh:"在自然与静谧之间，体验舒适而有设计感的山居时光。此为界面演示资料。",en:"A design-led mountain escape surrounded by nature and quiet. Demo content for layout preview."},images:{cover:"https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=80",gallery:[]},rooms:[{id:"r1",name:{zh:"山景客房",en:"Mountain View Room"},area:38,bed:{zh:"特大床",en:"King bed"}}],facilities:[{id:"f1",name:{zh:"全日餐厅",en:"All-day Dining"},description:{zh:"供应当地风味与国际料理。",en:"Local and international cuisine."}}]},
+ {id:"demo-002",name:{zh:"河畔城市酒店",en:"Riverside City Hotel"},brand:{zh:"MH精选",en:"MH Collection"},city:{zh:"曼谷",en:"Bangkok"},address:{zh:"泰国曼谷",en:"Bangkok, Thailand"},description:{zh:"靠近城市生活与河岸景观，适合探索城市的旅客。此为界面演示资料。",en:"A riverside base close to the energy of the city. Demo content for layout preview."},images:{cover:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",gallery:[]},rooms:[{id:"r1",name:{zh:"豪华客房",en:"Deluxe Room"},area:32,bed:{zh:"双床",en:"Twin beds"}}],facilities:[{id:"f1",name:{zh:"泳池",en:"Swimming Pool"},description:{zh:"户外休闲泳池。",en:"Outdoor leisure pool."}}]},
+ {id:"demo-003",name:{zh:"海岸度假别院",en:"Coastal Hideaway"},brand:{zh:"MH精选",en:"MH Collection"},city:{zh:"普吉岛",en:"Phuket"},address:{zh:"泰国普吉岛",en:"Phuket, Thailand"},description:{zh:"以海岸风景和悠闲节奏为灵感的度假空间。此为界面演示资料。",en:"A relaxed retreat inspired by coastal scenery and slow living. Demo content for layout preview."},images:{cover:"https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80",gallery:[]},rooms:[{id:"r1",name:{zh:"海景套房",en:"Sea View Suite"},area:56,bed:{zh:"特大床",en:"King bed"}}],facilities:[{id:"f1",name:{zh:"海滨餐厅",en:"Beachfront Restaurant"},description:{zh:"提供海鲜及当地特色菜。",en:"Seafood and local specialties."}}]}
+];
+let hotels=[], lang="zh", usingDemo=false;
+const $=id=>document.getElementById(id);
+const txt=(v)=>typeof v==="string"?v:(v?.[lang]||v?.zh||v?.en||"");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function coverOf(h){return h.images?.cover||h.images?.cover_url||h.images?.[0]||""}
+function render(){
+ const q=$("search").value.trim().toLowerCase(), city=$("city").value;
+ const list=hotels.filter(h=>(!city||txt(h.city)===city)&&[txt(h.name),txt(h.city),txt(h.brand),txt(h.address)].join(" ").toLowerCase().includes(q));
+ $("grid").innerHTML=list.length?list.map(h=>`<article class="card" data-id="${esc(h.id)}"><div class="cover">${coverOf(h)?`<img src="${esc(coverOf(h))}" alt="${esc(txt(h.name))}" onerror="this.remove()">`:`<div class="placeholder">MH COLLECTIONS</div>`}</div><div class="cardbody"><div class="location">${esc(txt(h.city))} · ${esc(txt(h.brand))}</div><h2>${esc(txt(h.name))}</h2><div class="desc">${esc(txt(h.description))}</div><div class="meta"><span>${esc(txt(h.address))}</span><span>EXPLORE ↗</span></div></div></article>`).join(""):`<div class="empty">${lang==="zh"?"没有找到符合条件的酒店。":"No hotels match your search."}</div>`;
+ document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>showDetail(hotels.find(h=>String(h.id)===c.dataset.id))));
+}
+function updateCities(){
+ const cities=[...new Set(hotels.map(h=>txt(h.city)).filter(Boolean))];
+ $("city").innerHTML=`<option value="">${lang==="zh"?"全部城市":"All destinations"}</option>`+cities.map(c=>`<option>${esc(c)}</option>`).join("");
+}
+async function load(){
+ $("status").textContent=lang==="zh"?"正在连接酒店资料接口…":"Connecting to hotel API…";
+ try{
+  const res=await fetch(API,{headers:{Accept:"application/json"}});
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  const data=await res.json();
+  hotels=Array.isArray(data.hotels)?data.hotels:[];
+  usingDemo=false;
+  $("status").textContent=`API · ${hotels.length} ${lang==="zh"?"家酒店":"hotels"} · ${lang==="zh"?"资料更新时间":"Updated"}: ${data.updated_at||"—"}`;
+ }catch(e){
+  hotels=demoHotels;usingDemo=true;
+  $("status").textContent=(lang==="zh"?"当前接口暂不可用（":"API unavailable (")+e.message+ (lang==="zh"?"），现展示演示数据。演示数据并非真实酒店资料。":"). Showing sample data, not real hotel information.");
+ }
+ updateCities();render();
+}
+function showDetail(h){
+ if(!h)return;
+ const img=coverOf(h);
+ $("modalImg").innerHTML=img?`<img src="${esc(img)}" alt="">`:`<div class="placeholder">MH COLLECTIONS</div>`;
+ const rooms=h.rooms||[], facilities=h.facilities||[];
+ $("modalContent").innerHTML=`<div class="location">${esc(txt(h.city))} · ${esc(txt(h.brand))}</div><h2>${esc(txt(h.name))}</h2><div style="font-size:12px;color:#8a8f86">${esc(txt(h.address))}</div><p>${esc(txt(h.description))}</p>
+ <div class="detailcols"><section><h3>${lang==="zh"?"房型":"Rooms"} (${rooms.length})</h3>${rooms.length?rooms.map(r=>`<div class="item"><strong>${esc(txt(r.name))}</strong><small>${r.area!=null?esc(r.area)+" m² · ":""}${esc(txt(r.bed))}</small></div>`).join(""):`<div class="item">—</div>`}</section>
+ <section><h3>${lang==="zh"?"设施与餐饮":"Facilities & Dining"} (${facilities.length})</h3>${facilities.length?facilities.map(f=>`<div class="item"><strong>${esc(txt(f.name))}</strong><small>${esc(txt(f.description))}</small></div>`).join(""):`<div class="item">—</div>`}</section></div>
+ <p style="font-size:11px;margin-top:25px">${lang==="zh"?"本页面仅展示酒店资料，不包含实时价格、库存、房态或预订功能。":"Information only. No live rates, inventory, availability or booking."}</p>`;
+ $("overlay").style.display="block";document.body.style.overflow="hidden";
+}
+function setLanguage(){
+ lang=lang==="zh"?"en":"zh";
+ $("langBtn").textContent=lang==="zh"?"ENGLISH":"中文";
+ $("eyebrow").textContent=lang==="zh"?"A CURATED HOTEL COLLECTION":"精选酒店系列";
+ $("heroTitle").textContent=lang==="zh"?"Discover distinctive stays.":"发现独具特色的旅居体验。";
+ $("heroText").textContent=lang==="zh"?"Explore hotels in the MH Collections portfolio. Browse each property, discover room types and facilities, and find the details that make every stay different.":"探索 MH Collections 合作酒店，浏览酒店介绍、房型与设施，发现每一家酒店的独特之处。";
+ $("search").placeholder=lang==="zh"?"搜索酒店名称、城市或品牌…":"Search hotels, cities or brands…";
+ $("reload").textContent=lang==="zh"?"重新加载":"Reload";
+ updateCities();render();
+}
+$("langBtn").onclick=setLanguage;$("reload").onclick=load;$("search").oninput=render;$("city").onchange=render;
+$("close").onclick=()=>{$("overlay").style.display="none";document.body.style.overflow=""};
+$("overlay").onclick=e=>{if(e.target===$("overlay"))$("close").click()};
+load();
+</script>
+</body>
+</html>
