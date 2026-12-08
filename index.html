@@ -1,339 +1,98 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f7fb">
-  <title>My Journal — 个人博客</title>
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6fa">
+    <meta name="description" content="Personal Blog">
+    <title>My Blog</title>
+<link rel="stylesheet" href="css/navbar.css">
 </head>
-
 <body>
-
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
-  <!-- 顶部毛玻璃导航栏 -->
-  <header class="site-header" id="siteHeader">
-
-    <nav class="navbar">
-
-      <!-- Logo -->
-      <a class="brand" href="#home">
-        <span class="brand-mark">M<span>.</span></span>
-        <span class="brand-name">MY JOURNAL</span>
-      </a>
-
-      <!-- 导航 -->
-      <div class="nav-links" id="navLinks">
-        <a class="nav-link active" href="#home">首页</a>
-        <a class="nav-link" href="#articles">文章</a>
-        <a class="nav-link" href="#about">关于</a>
-      </div>
-
-      <!-- 搜索 -->
-      <div class="nav-actions">
-
-        <button class="search-trigger" id="searchTrigger">
-          <span>⌕</span>
-          <span>搜索</span>
-          <kbd>⌘ K</kbd>
+<header class="site-header">
+<nav class="glass-nav" id="glassNav">
+    <!-- Logo -->
+    <a href="/" class="nav-brand">
+        <span class="brand-icon">N</span>
+        <span class="brand-name">My Blog</span>
+    </a>
+    <!-- Desktop Navigation -->
+    <div class="nav-links" id="navLinks">
+        <span class="nav-indicator" id="navIndicator"></span>
+        <a href="/" class="nav-link active">首页</a>
+        <a href="/articles" class="nav-link">文章</a>
+        <a href="/categories" class="nav-link">分类</a>
+        <a href="/archives" class="nav-link">归档</a>
+        <a href="/about" class="nav-link">关于</a>
+    </div>
+    <!-- Actions -->
+    <div class="nav-actions">
+        <button class="icon-button search-trigger"
+                id="searchTrigger"
+                aria-label="搜索"
+                aria-expanded="false">
+            <svg viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 5 5"/>
+            </svg>
         </button>
-
-        <button class="menu-toggle" id="menuToggle">
-          <span></span>
-          <span></span>
+        <button class="icon-button menu-trigger"
+                id="menuTrigger"
+                aria-label="打开菜单"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
         </button>
-
-      </div>
-
-    </nav>
-
-  </header>
-
-
-  <main id="home">
-
-    <!-- 首页 Hero -->
-    <section class="hero shell">
-
-      <div class="hero-copy">
-
-        <div class="eyebrow">
-          <span class="status-dot"></span>
-          PERSONAL SPACE
-          <span class="eyebrow-line"></span>
-          EST. 2024
-        </div>
-
-        <h1>
-          Ideas, notes<br>
-          & <span>everything</span><br>
-          in between.
-        </h1>
-
-        <p class="hero-description">
-          记录想法、技术探索与生活片段。
-          这里是一个持续更新的个人数字空间。
-        </p>
-
-        <div class="hero-actions">
-
-          <a class="button button-primary" href="#articles">
-            探索文章 ↗
-          </a>
-
-          <button class="button button-quiet" id="heroSearch">
-            搜索内容
-            <span class="shortcut">⌘ K</span>
-          </button>
-
-        </div>
-
-      </div>
-
-
-      <!-- 右侧动态装饰 -->
-      <div class="hero-art">
-
-        <div class="orbit orbit-a"></div>
-        <div class="orbit orbit-b"></div>
-
-        <div class="art-card">
-
-          <div class="art-card-top">
-            <span>NOW / 01</span>
-            <span class="live-pulse">● LIVE</span>
-          </div>
-
-          <div class="art-glyph">✳</div>
-
-          <div class="art-card-bottom">
-            <span>COLLECT MOMENTS</span>
-            <span>↗</span>
-          </div>
-
-        </div>
-
-        <div class="floating-note note-top">
-          ✦ Keep exploring
-        </div>
-
-        <div class="floating-note note-bottom">
-          A place for ideas.
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- 快捷入口 -->
-    <section class="quick-strip shell">
-
-      <div class="strip-label">
-        QUICK ACCESS
-      </div>
-
-      <div class="quick-items" id="quickItems">
-
-        <button class="quick-item" data-action="articles">
-          <span class="quick-icon">↗</span>
-          <span>全部文章</span>
-        </button>
-
-        <button class="quick-item" data-action="search">
-          <span class="quick-icon">⌕</span>
-          <span>站内搜索</span>
-        </button>
-
-        <button class="quick-item" data-action="about">
-          <span class="quick-icon">✳</span>
-          <span>关于本站</span>
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- 最新文章 -->
-    <section class="content-section shell" id="articles">
-
-      <div class="section-heading">
-
-        <div>
-          <div class="eyebrow section-eyebrow">
-            THE LATEST
-          </div>
-
-          <h2>
-            最新动态<span class="heading-period">.</span>
-          </h2>
-        </div>
-
-        <div class="section-tools">
-          <span id="resultCount">正在加载内容…</span>
-          <button id="clearSearch" hidden>清除搜索 ×</button>
-        </div>
-
-      </div>
-
-
-      <!-- 分类筛选 -->
-      <div class="filter-row" id="filterRow">
-
-        <button class="filter-chip selected" data-filter="全部">
-          全部
-        </button>
-
-        <button class="filter-chip" data-filter="文章">
-          文章
-        </button>
-
-        <button class="filter-chip" data-filter="项目">
-          项目
-        </button>
-
-        <button class="filter-chip" data-filter="入口">
-          入口
-        </button>
-
-      </div>
-
-
-      <!-- JSON 自动生成文章 -->
-      <div class="article-grid" id="articleGrid">
-        <div class="loading-card">
-          正在读取 news_content.json…
-        </div>
-      </div>
-
-
-      <div class="empty-state" id="emptyState" hidden>
-        <div class="empty-icon">⌕</div>
-        <h3>没有找到相关内容</h3>
-        <p>试试其他关键词，或切换分类。</p>
-      </div>
-
-    </section>
-
-
-    <!-- 关于 -->
-    <section class="about-section shell" id="about">
-
-      <div class="about-panel">
-
-        <div>
-          <div class="eyebrow">
-            A LITTLE ABOUT THIS SITE
-          </div>
-
-          <h2>
-            一个持续生长的<br>
-            <span>个人空间。</span>
-          </h2>
-        </div>
-
-        <p>
-          这里整理文章、项目入口与值得记录的内容。
-          你可以通过顶部搜索快速查找文章，
-          也可以使用快捷入口访问不同内容。
-        </p>
-
-        <a href="mailto:hello@example.com" class="about-link">
-          联系我 ↗
-        </a>
-
-        <div class="about-decoration">M.</div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- 页脚 -->
-  <footer class="site-footer shell">
-
-    <span>
-      © <span id="year"></span> MY JOURNAL
-    </span>
-
-    <span>
-      MADE WITH CURIOSITY ✳
-    </span>
-
-  </footer>
-
-
-  <!-- 搜索弹窗 -->
-  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
-
-    <div class="search-backdrop" data-close-search></div>
-
-    <section class="search-dialog">
-
-      <div class="search-box">
-
-        <span>⌕</span>
-
+    </div>
+</nav>
+<!-- Search -->
+<section class="search-panel" id="searchPanel">
+    <div class="search-box">
+        <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+        </svg>
         <input
-          id="globalSearch"
-          type="search"
-          placeholder="搜索文章、项目或功能…"
-          autocomplete="off"
+            type="search"
+            id="searchInput"
+            placeholder="搜索文章、关键词..."
+            autocomplete="off"
         >
-
         <kbd>ESC</kbd>
-
-      </div>
-
-      <div class="search-caption">
-        <span>快速访问 / 搜索结果</span>
-        <span>↑ ↓ 选择 · Enter 打开</span>
-      </div>
-
-      <div class="search-results" id="searchResults">
-
-        <button class="command-result" data-command="articles">
-          <span class="command-icon">▤</span>
-
-          <span>
-            <b>浏览全部文章</b>
-            <small>查看博客内容</small>
-          </span>
-
-          <kbd>↵</kbd>
+        <button id="searchClose" aria-label="关闭搜索">
+            ×
         </button>
-
-        <button class="command-result" data-command="about">
-          <span class="command-icon">✳</span>
-
-          <span>
-            <b>关于本站</b>
-            <small>了解这个个人空间</small>
-          </span>
-
-          <kbd>↵</kbd>
-        </button>
-
-      </div>
-
-      <div class="search-footer">
-        TIP — 输入关键词，搜索标题、正文、作者和位置标签
-      </div>
-
-    </section>
-
-  </div>
-
-
-  <div class="toast" id="toast"></div>
-
-  <script src="script.js" defer></script>
-
+    </div>
+    <div class="search-results" id="searchResults">
+        <div class="search-empty">输入关键词开始搜索</div>
+    </div>
+</section>
+<!-- Mobile Navigation -->
+<section class="mobile-panel" id="mobilePanel">
+    <a href="/">首页 <span>01</span></a>
+    <a href="/articles">文章 <span>02</span></a>
+    <a href="/categories">分类 <span>03</span></a>
+    <a href="/archives">归档 <span>04</span></a>
+    <a href="/about">关于 <span>05</span></a>
+</section>
+</header>
+<!-- Main Content -->
+<main class="main-content">
+<section class="hero">
+    <span class="hero-label">PERSONAL BLOG</span>
+    <h1>
+        Welcome to<br>
+        <span>My Digital Space.</span>
+    </h1>
+    <p>
+        Explore articles, technology, design and ideas.
+    </p>
+    <a href="/articles" class="hero-button">
+        Explore Articles
+        <span>↗</span>
+    </a>
+</section>
+</main>
+<script src="js/navbar.js"></script>
 </body>
 </html>
