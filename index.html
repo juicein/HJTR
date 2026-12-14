@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fdfcff">
+  <title>Liquid Glass Navigation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="主导航">
+      <a class="brand" href="#" aria-label="首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M13.2 4.8h18.1l4.2 7.1-16.7 23.3H4.4L1.8 27.5 13.2 4.8Z" fill="currentColor"/>
+            <path d="m16.2 11.3-7.1 15.1h7.2l8.8-12.3-1.7-2.8h-7.2Z" fill="var(--mark-cutout)"/>
+          </svg>
+        </span>
+        <span class="brand-name">YourBrand</span>
+      </a>
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-button search-toggle" id="searchToggle" type="button"
+                aria-label="打开搜索" aria-expanded="false" aria-controls="searchPanel">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.6"></circle>
+            <path d="m16 16 4.2 4.2"></path>
+          </svg>
+        </button>
+
+        <button class="theme-switch" id="themeToggle" type="button" aria-label="切换明暗主题">
+          <span class="theme-thumb" aria-hidden="true">
+            <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </span>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.6 8.6 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>
+        </button>
+
+        <a class="cta-button" href="#get-started">Get Started</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开菜单"
+                aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+
+      <form class="search-panel" id="searchPanel" role="search">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input id="siteSearch" type="search" placeholder="搜索内容…" autocomplete="off">
+          <kbd>ESC</kbd>
+        </label>
+        <p class="search-hint">输入关键词，查找网站内容</p>
+      </form>
+    </nav>
+  </header>
+
+  <!-- 页面主体留空，可在这里添加自己的内容 -->
+  <main class="page-content" aria-label="页面内容"></main>
+</body>
+</html>
